@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Game Card Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- html2canvas für PNG-Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Game Card Maker</h1>
+            <p>Erstelle deine eigenen Spielkarten – kostenlos & direkt im Browser!</p>
+        </header>
+        <main>
+            <div class="editor">
+                <h2>⚙️ Einstellungen</h2>
+                <label>Kartentitel: <input type="text" id="cardTitle" placeholder="Zauberer" value="Meine Karte"></label>
+                <label>Beschreibung: <textarea id="cardDesc" rows="3" placeholder="Beschreibe die Fähigkeit..."></textarea></label>
+                <label>❤️ HP: <input type="number" id="cardHp" min="0" value="10"></label>
+                <label>⚔️ Angriff: <input type="number" id="cardAtk" min="0" value="5"></label>
+                <label>🎨 Hintergrund: <input type="color" id="cardBg" value="#2c3e50"></label>
+                <label>🔤 Textfarbe: <input type="color" id="cardText" value="#ffffff"></label>
+                <label>🖼️ Bild hochladen: <input type="file" id="cardImage" accept="image/*"></label>
+                <button id="downloadBtn">📥 Karte herunterladen (PNG)</button>
+            </div>
+            <div class="preview-area">
+                <h2>👁️ Vorschau</h2>
+                <div id="cardPreview" class="card">
+                    <div class="card-header">
+                        <h3 id="previewTitle">Meine Karte</h3>
+                        <span class="hp" id="previewHp">❤️ 10</span>
+                    </div>
+                    <img id="previewImage" src="" alt="Kartenbild" style="display:none;">
+                    <p class="desc" id="previewDesc">Beschreibe die Fähigkeit...</p>
+                    <div class="stats">
+                        <span>⚔️ <span id="previewAtk">5</span></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>✨ <a href="https://pages.github.com/" target="_blank">Hosted on GitHub Pages</a> | MIT License</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
